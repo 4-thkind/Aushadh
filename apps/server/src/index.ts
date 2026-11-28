@@ -12,4 +12,4 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const)
     store.close();
     process.exit(0);
   });
-await app.listen({ host: '127.0.0.1', port: Number(process.env.PORT ?? 4310) });
+await app.listen({ host: process.env.HOST ?? '127.0.0.1', port: Number(process.env.PORT ?? 4310) });
