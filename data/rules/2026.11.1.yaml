@@ -1,0 +1,15 @@
+version: 2026.11.1
+engineVersion: 1.0.0
+expiryHorizonDays: 90
+rules:
+  - { id: PRESENTATION_MATCH, severity: BLOCK, citation: "Aushadh: explicit catalog presentation match" }
+  - { id: COMPLETENESS, severity: BLOCK, citation: 'Aushadh safety policy: explicit required fields' }
+  - { id: PARSE_INTEGRITY, severity: BLOCK, citation: 'Aushadh: no silent orphan values or conflicting fields' }
+  - { id: MASTER_UNVERIFIED, severity: CONFIRM, citation: 'Pack review required; seed catalog is illustrative' }
+  - { id: PACK_SIZE, severity: BLOCK, citation: 'Actual pack count must be checked; catalog pack sizes are unverified' }
+  - { id: PRESCRIPTION_REQUIRED, severity: BLOCK, citation: 'Drugs Rules 1945, Rule 65; README.md#sources-and-licences' }
+  - { id: PRESCRIPTION_MISMATCH, severity: BLOCK, citation: 'Aushadh comparison policy; applies to all catalog medicines' }
+  - { id: SCHEDULE_H1_REGISTER, severity: BLOCK, citation: 'Drugs Rules 1945, Rule 65(3)(h); README.md#sources-and-licences' }
+  - { id: SCHEDULE_X_RETENTION, severity: BLOCK, citation: 'Drugs Rules 1945, Rule 65(9); README.md#sources-and-licences' }
+  - { id: EXPIRY, severity: BLOCK, citation: 'Expired stock blocked; 90-day horizon is a shop policy, not a statutory interval' }
+  - { id: DIRECTIONS, severity: WARN, citation: 'Directions come only from pharmacist entries; clinical dose advice is not implemented' }
