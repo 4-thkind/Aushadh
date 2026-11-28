@@ -1,5 +1,17 @@
 import { test, expect } from '@playwright/test';
 
+test('commands accept punctuation added by speech transcription', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Dictate dispense').fill('Day close.');
+  await page.getByRole('button', { name: 'Review words', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Close day summary' })).toBeVisible();
+  await page.getByRole('button', { name: 'Close day summary' }).click();
+  await page.getByLabel('Dictate dispense').fill('Recall B4471.');
+  await page.getByRole('button', { name: 'Review words', exact: true }).click();
+  await expect(page.getByLabel('Batch number', { exact: true })).toHaveValue('B4471');
+  await expect(page.getByRole('heading', { name: /matching record\(s\).*B4471/ })).toBeVisible();
+});
+
 test('decorative motion respects the reduced motion preference', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
