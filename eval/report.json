@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-11-28T09:21:03.823Z",
+  "utterances": 200,
+  "fields": 1200,
+  "exactFields": 1200,
+  "exactFieldAccuracy": 1,
+  "silentWrong": 0,
+  "clarificationCases": 15,
+  "medianLatencyMs": 0.09519999999997708,
+  "safetyAssertions": 200,
+  "safetyAssertionsPassed": 200,
+  "replayTotal": 1000,
+  "replayIdentical": 1000,
+  "passed": true,
+  "failures": [],
+  "limitations": "Synthetic, template-expanded corpus; not field speech or clinical validation. The clock is frozen at 2026-11-28. Silent-wrong is measured only against these expected fields. Microphone accuracy, translations and clinical dose limits are not evaluated."
+}
