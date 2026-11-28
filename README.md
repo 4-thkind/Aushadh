@@ -131,7 +131,7 @@ flowchart LR
 
 React, TypeScript, and Vite power the console. Fastify exposes the loopback API. SQLite runs through Node's built in `node:sqlite` module, avoiding a separate database installer or native npm database addon. YAML holds the versioned policy configuration, while TypeScript implements the evaluated predicates. PDFKit renders the printable artifacts with a bundled Noto Sans Devanagari font. Double Metaphone and edit similarity support catalog search suggestions; those suggestions do not silently select an uncertain medicine.
 
-The interface uses deep green, warm paper, restrained amber, and clear typographic hierarchy. It puts the transcript, captured fields, checks, and label in the same workspace so that the pharmacist can assess the record without losing the dispensing context. Fonts and application assets are served locally after installation.
+The interface uses cobalt blue actions, navy typography, white surfaces, and a pale blue workspace. Compact top navigation leaves room for the transcript, captured fields, review checks, and label. Unresolved checks remain visible, completed checks can be expanded, and prescription dialogs support keyboard focus and a direct path from the review panel. Fonts and application assets are served locally after installation.
 
 ## The commit is the boundary
 
@@ -253,7 +253,7 @@ The microphone adapter is covered by browser tests with simulated recognition. A
 
 The repository includes checks for the paths that give the product its meaning: source attribution, missing values, shared aliases, spoken corrections, identifier zeroes, prescription comparison, H1 context, expiry, permitted review, idempotent commits, retractions, PDF generation, and deliberate ledger tampering.
 
-The latest recorded verification passed **35 core and API tests** and **four browser workflows**. The bundled parser evaluation contains **200 synthetic utterances** and **1,200 expected field comparisons**. Its recorded result matched all 1,200 fields, emitted zero incorrect high confidence fields within that corpus, and reproduced **1,000 of 1,000** frozen input evaluations identically. The production build also passed, and the dependency audit reported zero known vulnerabilities at the time of that verification.
+The latest recorded verification passed **35 core and API tests** and **six browser workflows**. The bundled parser evaluation contains **200 synthetic utterances** and **1,200 expected field comparisons**. Its recorded result matched all 1,200 fields, emitted zero incorrect high confidence fields within that corpus, and reproduced **1,000 of 1,000** frozen input evaluations identically. The production build also passed, and the dependency audit reported zero known vulnerabilities at the time of that verification.
 
 Those results describe the supplied fixtures and tested workflows. The corpus is synthetic and expanded from templates; it is not a measurement of field speech accuracy or clinical effectiveness. The frozen evaluation clock is recorded in the report. Dependency advisories can change after a run. The [generated evaluation report](eval/report.json) records the measured output and its limitations.
 

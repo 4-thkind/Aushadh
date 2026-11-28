@@ -128,3 +128,52 @@ test('desktop and narrow layouts remain usable', async ({ page }) => {
     true,
   );
 });
+
+test('review keeps required checks visible and supports keyboard context entry', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Review checks' })).toBeVisible();
+  await expect(page.getByText('Units per strip', { exact: true })).toBeVisible();
+  await expect(page.getByText('No unresolved numeric values', { exact: true })).not.toBeVisible();
+  await page.locator('.completed-checks summary').click();
+  await expect(page.getByText('No unresolved numeric values', { exact: true })).toBeVisible();
+  const openDetails = page.getByRole('button', { name: 'Complete pack and prescription details' });
+  await openDetails.click();
+  await expect(page.getByLabel('Operator identity', { exact: true })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Close prescription details' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Apply details' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await expect(openDetails).toBeFocused();
+});
+
+test('all workspace sections remain reachable on desktop, tablet and small phones', async ({
+  page,
+}) => {
+  const pages = [
+    ['Dispensing bench', 'The dispensing bench.'],
+    ['Dispense register', 'Every dispense, accounted for.'],
+    ['Batch recall', 'Follow the batch.'],
+    ['Audit trail', 'A record you can verify.'],
+    ['Medicine catalog', 'Know the source.'],
+    ['Evaluation lab', 'Show the working.'],
+  ];
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Workspace navigation' });
+    for (const [label, heading] of pages) {
+      const item = nav.getByRole('button', { name: label, exact: true });
+      await expect(item).toBeInViewport({ ratio: 1 });
+      await item.click();
+      await expect(item).toHaveAttribute('aria-current', 'page');
+      await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+    }
+  }
+});

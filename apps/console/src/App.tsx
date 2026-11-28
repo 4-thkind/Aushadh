@@ -1,3 +1,6 @@
+import { useDialogFocus } from './hooks/useDialogFocus';
+import { WorkspaceHeader, type WorkspacePage } from './components/WorkspaceHeader';
+import { ReviewChecks } from './components/ReviewChecks';
 import { useLocalSpeech } from './hooks/useLocalSpeech';
 import { samples, initialContext } from './scenarios';
 import { EvidenceView } from './components/EvidenceView';
@@ -9,25 +12,17 @@ import {
   ArrowDownToLine,
   ArrowRight,
   AudioLines,
-  BookOpen,
   Check,
-  CheckCheck,
-  ChevronDown,
-  ChevronRight,
-  ClipboardList,
   FileText,
   Fingerprint,
-  FlaskConical,
   Headphones,
   History,
-  LayoutGrid,
   Mic,
   PackageSearch,
   Plus,
   Printer,
   RotateCcw,
   Search,
-  Settings2,
   ShieldCheck,
   SlidersHorizontal,
   Square,
@@ -44,15 +39,7 @@ import type {
   Verdict,
 } from '../../../packages/core/types';
 import { api, download } from './api';
-const nav = [
-  { id: 'bench', label: 'Dispensing bench', icon: LayoutGrid },
-  { id: 'register', label: 'Dispense register', icon: BookOpen },
-  { id: 'recall', label: 'Batch recall', icon: PackageSearch },
-  { id: 'audit', label: 'Audit trail', icon: Fingerprint },
-  { id: 'catalog', label: 'Medicine catalog', icon: ClipboardList },
-  { id: 'evidence', label: 'Evaluation lab', icon: FlaskConical },
-];
-type Page = (typeof nav)[number]['id'];
+type Page = WorkspacePage;
 function saveJson(value: unknown, name: string) {
   const u = URL.createObjectURL(
     new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }),
@@ -102,6 +89,16 @@ export function App() {
   const key = useRef(crypto.randomUUID());
   const transcript = useRef<HTMLTextAreaElement>(null);
   const requestVersion = useRef(0);
+  useDialogFocus(
+    rxOpen || edit !== null || blockOpen || dayClose !== null || retract !== null,
+    () => {
+      if (blockOpen) return;
+      setRxOpen(false);
+      setEdit(null);
+      setDayClose(null);
+      setRetract(null);
+    },
+  );
   async function refresh() {
     const [h, r] = await Promise.all([api('/health'), api<LedgerRow[]>('/records')]);
     setHealth(h);
@@ -284,99 +281,27 @@ export function App() {
   const labelQuantity = candidate?.fields.quantity?.value;
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <a
-          className="brand"
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            setPage('bench');
-          }}
-        >
-          <span className="brand-symbol">
-            <i />
-            <i />
-          </span>
-          <span>
-            Aushadh<small>औषध · THE COUNTER, CONSIDERED</small>
-          </span>
-        </a>
-        <div className="workspace">
-          <div className="workspace-avatar">01</div>
-          <div>
-            Local pharmacy<small>Counter workspace</small>
-          </div>
-          <ChevronDown size={14} />
-        </div>
-        <p className="nav-label">WORKSPACE</p>
-        <nav>
-          {nav.map((n) => (
-            <button
-              key={n.id}
-              className={page === n.id ? 'active' : ''}
-              onClick={() => {
-                setPage(n.id);
-                setError('');
-              }}
-            >
-              <n.icon size={18} />
-              {n.label}
-              {page === n.id && <span className="nav-dot" />}
-            </button>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="local-note">
-            <ShieldCheck size={21} />
-            <strong>Yours, by design.</strong>
-            <p>
-              Records stay on this computer.
-              <br />
-              No account. No cloud database.
-            </p>
-            <span>
-              <i className="status-dot" /> Local-first workspace
-            </span>
-          </div>
-          <button className="operator" onClick={() => setRxOpen(true)}>
-            <span className="operator-avatar">
-              {context.operator ? context.operator.slice(0, 2).toUpperCase() : 'OP'}
-            </span>
-            <span>
-              {context.operator || 'Set operator identity'}
-              <small>Pharmacist at the counter</small>
-            </span>
-            <Settings2 size={17} />
-          </button>
-        </div>
-      </aside>
+      <a className="skip-link" href="#workspace-content">
+        Skip to workspace
+      </a>
+      <WorkspaceHeader
+        page={page}
+        connected={!!health}
+        operator={context.operator}
+        onOperator={() => setRxOpen(true)}
+        onDayClose={() => run(async () => setDayClose(await api('/day-close')))}
+        onNavigate={(next) => {
+          setPage(next);
+          setError('');
+          window.scrollTo({ top: 0 });
+          document.getElementById('workspace-content')?.focus({ preventScroll: true });
+        }}
+      />
       <div className="main-shell">
-        <header className="topbar">
-          <span>
-            WORKSPACE <ChevronRight size={12} />{' '}
-            <strong>{nav.find((n) => n.id === page)?.label.toUpperCase()}</strong>
-          </span>
-          <div>
-            <span className={'connection ' + (!health ? 'disconnected' : '')}>
-              <i className="status-dot" />
-              {health ? 'Local service connected' : 'Connecting to local service'}
-            </span>
-            <button
-              className="subtle-button"
-              onClick={() =>
-                run(async () => {
-                  setDayClose(await api('/day-close'));
-                })
-              }
-            >
-              <History size={16} /> Day close
-            </button>
-          </div>
-        </header>
-        <main>
+        <main id="workspace-content" tabIndex={-1}>
           <div className="page-heading">
             <div>
-              <p className="eyebrow">A LITTLE MORE CERTAINTY. EVERY DISPENSE.</p>
+              <p className="eyebrow">YOUR PHARMACY WORKSPACE</p>
               <h1>
                 {page === 'bench'
                   ? 'The dispensing bench.'
@@ -392,7 +317,7 @@ export function App() {
               </h1>
               <p>
                 {page === 'bench'
-                  ? 'Speak naturally. Check the details. Leave a record you can stand behind.'
+                  ? 'Dictate the pack details, review the checks, and record the dispense.'
                   : page === 'register'
                     ? 'A permanent record of what left the counter, and why.'
                     : page === 'recall'
@@ -443,7 +368,7 @@ export function App() {
                     <div className="panel-meta">
                       <span>
                         <i className={'record-dot ' + (listening ? 'pulsing' : '')} />
-                        {listening ? 'LISTENING ON DEVICE' : 'VOICE IN. CERTAINTY OUT.'}
+                        {listening ? 'LISTENING ON DEVICE' : 'DICTATION WORKSPACE'}
                       </span>
                       <select
                         aria-label="Speech language"
@@ -458,7 +383,7 @@ export function App() {
                     <div className="dictation-heading">
                       <div>
                         <h2>What’s leaving the counter?</h2>
-                        <p>Medicine, batch, expiry, quantity. In your own words.</p>
+                        <p>Say the medicine, batch, expiry and quantity. We’ll keep the source.</p>
                       </div>
                       <AudioLines size={32} strokeWidth={1} />
                     </div>
@@ -534,7 +459,7 @@ export function App() {
                         <h2>The captured details</h2>
                       </div>
                       <Badge kind={candidate ? 'success' : 'muted'}>
-                        {candidate ? 'Source-linked' : 'Awaiting words'}
+                        {candidate ? 'Source linked' : 'Awaiting words'}
                       </Badge>
                     </div>
                     <p className="card-intro">
@@ -666,67 +591,16 @@ export function App() {
                   </section>
                 </section>
                 <aside className="bench-secondary">
-                  <section className="card checks-card">
-                    <div className="card-heading">
-                      <div className="section-title">
-                        <span className="step-number">02</span>
-                        <h2>The safety check</h2>
-                      </div>
-                      <ShieldCheck size={19} />
-                    </div>
-                    <div className={'verdict-summary ' + (allowed ? 'ready' : 'pending')}>
-                      <span className="verdict-icon">
-                        {allowed ? <CheckCheck size={21} /> : <ShieldCheck size={21} />}
-                      </span>
-                      <div>
-                        <strong>
-                          {saved
-                            ? 'Recorded & traceable'
-                            : allowed
-                              ? 'Ready for pharmacist approval'
-                              : verdict
-                                ? 'A few details to confirm'
-                                : 'Waiting for a dispense'}
-                        </strong>
-                        <p>
-                          {saved
-                            ? 'The record is linked to the audit chain.'
-                            : allowed
-                              ? 'Required recording checks are complete.'
-                              : (verdict?.clarification ??
-                                'The checks run locally, from readable rules.')}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="checks-list">
-                      {(verdict?.checks ?? []).map((c) => (
-                        <div className={'check-row ' + c.severity.toLowerCase()} key={c.id}>
-                          <span className="check-symbol">
-                            {c.severity === 'ALLOW' ? (
-                              <Check size={12} />
-                            ) : c.severity === 'WARN' ? (
-                              '!'
-                            ) : c.severity === 'CONFIRM' ? (
-                              '?'
-                            ) : (
-                              '—'
-                            )}
-                          </span>
-                          <div>
-                            <strong>{c.id.toLowerCase().replaceAll('_', ' ')}</strong>
-                            <p>{c.message}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="checks-footer">
-                      <span>DETERMINISTIC POLICY</span>
-                      <code>{health?.version ?? '2026.11.1'}</code>
-                    </div>
-                  </section>
+                  <ReviewChecks
+                    verdict={verdict}
+                    allowed={allowed}
+                    saved={!!saved}
+                    version={health?.version ?? '2026.11.1'}
+                    onReviewDetails={() => setRxOpen(true)}
+                  />
                   <section className="label-card">
                     <div className="label-top">
-                      <span>THE TAKEAWAY</span>
+                      <span>LABEL PREVIEW</span>
                       <Printer size={16} />
                     </div>
                     <div className="paper-label">
