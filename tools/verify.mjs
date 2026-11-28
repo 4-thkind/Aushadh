@@ -1,0 +1,6 @@
+#!/usr/bin/env node
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const sha=s=>createHash('sha256').update(s,'utf8').digest('hex');
+const canonical=v=>v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(canonical).join(',')+']':'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+try{if(!process.argv[2])throw new Error('Usage: node tools/verify.mjs chain.json [trusted-head-hash]');const data=JSON.parse(readFileSync(process.argv[2],'utf8'));if(data.format!=='aushadh-chain-v1'||!Array.isArray(data.rows))throw new Error('Unknown chain format');let prev=sha('AUSHADH_LEDGER_V1');for(let i=0;i<data.rows.length;i++){const row=data.rows[i];if(row.sequence!==i+1||row.prevHash!==prev||row.rowHash!==sha(canonical(row.payload)+prev))throw new Error(`Divergence at sequence ${row.sequence}`);prev=row.rowHash;}if(prev!==data.head)throw new Error('Manifest head differs');if(process.argv[3]&&prev!==process.argv[3])throw new Error('Trusted head differs');console.log(`VALID · ${data.rows.length} events\nHead ${prev}\nKeep a trusted head checkpoint outside the database.`);}catch(e){console.error(e.message);process.exitCode=1;}
