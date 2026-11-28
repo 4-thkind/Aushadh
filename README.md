@@ -89,8 +89,9 @@ The system has a small set of responsibilities with explicit boundaries. Input a
 flowchart LR
     subgraph Input["At the counter"]
         A["Flow or OS dictation"]
-        B["Supported local browser microphone"]
+        B["Browser microphone"]
         C["Keyboard or pasted text"]
+        M["Local Whisper speech service"]
     end
 
     subgraph Console["React console"]
@@ -112,7 +113,8 @@ flowchart LR
     end
 
     A --> D
-    B --> D
+    B -->|Recorded audio| M
+    M -->|Recognized text| D
     C --> D
     D --> F
     E --> G
@@ -205,7 +207,19 @@ Batch recall searches the exact recorded identifier and shows the matching dispe
 
 ## Start the bench
 
-Install **Node.js 24 or newer**, including npm. The application needs no API key, account, paid service, or separate database installation.
+The complete voice prototype runs with **Docker Compose**, including the local speech model, application and persistent records. No API key, paid account or separate database installation is required.
+
+```sh
+docker compose up --build -d
+```
+
+Open [the local counter](http://127.0.0.1:4310), select **Start dictation**, speak, then select **Stop listening**. Recorded audio is transcribed locally and its words automatically enter the parser and checks. Final spoken commands such as `day close` also execute through this path. The pharmacist still checks the pack and approves the record.
+
+The first launch downloads dependencies and the English speech model. This needs internet and may take several minutes. The model cache and records use separate named volumes; subsequent transcription runs locally. Use `docker compose logs -f speech` to inspect first launch progress and `docker compose ps` to check health. `docker compose down` stops the services and preserves both volumes. If port 4310 is occupied, set `AUSHADH_PORT` to another local port before starting Compose.
+
+The default `base.en` model supports English without promising an accuracy level. Hindi label output is separate from speech recognition. A multilingual model can be selected through `WHISPER_MODEL` in Compose, but its language and acoustic accuracy still require evaluation. Recordings are limited to 30 seconds and 8 MB, processed in memory and never saved as audio files. Recognition can make mistakes; inspect the source words before approval.
+
+For a Node only development setup, install **Node.js 24 or newer**, including npm. This setup uses compatible local browser speech or separate Flow dictation unless `SPEECH_SERVICE_URL` points to the local speech service.
 
 ```sh
 npm ci
@@ -243,17 +257,19 @@ The scenario selector also includes a missing expiry, a prescription mismatch, a
 
 Wispr Flow can dictate directly into the focused transcript field. Aushadh accepts the text that arrives there through the same parser used for keyboard input. Flow's installation, availability, and privacy behavior are managed by that separate application. No private Flow API integration is claimed.
 
-The browser microphone adapter requires support for `SpeechRecognition.available()` and explicitly requests `processLocally: true`. Where the browser offers a suitable language pack, **Install local speech pack** exposes the setup as a user action. Browser and language support vary. When local recognition cannot be established, the interface explains the limitation and leaves Flow, OS dictation, typing, and pasting available. It does not silently fall back to cloud recognition.
+Under Docker Compose, the microphone uses `getUserMedia` and `MediaRecorder` to send recorded audio to the application on this computer. It is forwarded only to the private local speech service. Faster Whisper performs actual CPU transcription, then the existing parser and checks process the result. Stop the microphone to transcribe; this is recorded speech input rather than continuous streaming. Silence and transcription failures leave the previous text unchanged. This path uses no hosted speech API.
+
+Without a configured local speech service, the browser microphone adapter requires support for `SpeechRecognition.available()` and explicitly requests `processLocally: true`. Where the browser offers a suitable language pack, **Install local speech pack** exposes the setup as a user action. Browser and language support vary. When local recognition cannot be established, the interface explains the limitation and leaves Flow, OS dictation, typing, and pasting available. It does not silently fall back to cloud recognition.
 
 Submit `day close`, `recall B4471`, or `undo` through **Review words** or a final microphone transcript. Undo opens a retraction with identity and reason. For multiple items, separate them with `next` or `aur`, then review and record each item individually. Field corrections remain explicit and attributable; arbitrary conversation and acoustic pause segmentation are outside the implemented grammar.
 
-The microphone adapter is covered by browser tests with simulated recognition. Actual microphone accuracy, Indian counter acoustics, and the behavior of separately installed dictation tools still need validation on the target device.
+The native browser recognition fallback is covered by tests with simulated recognition. Run `npm run test:voice` against a running Compose instance to exercise a synthetic recorded speech fixture through the browser microphone, real audio upload, actual local speech model and automatic batch capture. No recognition result or transcript is mocked in this check. Set `AUSHADH_URL` if the local app uses a different port. This is an engineering smoke check, not an evaluation of pharmacy acoustics, clinical suitability, Indian accents or separately installed dictation tools. Validate those on the intended device and in the intended environment.
 
 ## Proof with the working attached
 
 The repository includes checks for the paths that give the product its meaning: source attribution, missing values, shared aliases, spoken corrections, identifier zeroes, prescription comparison, H1 context, expiry, permitted review, idempotent commits, retractions, PDF generation, and deliberate ledger tampering.
 
-The latest recorded verification passed **35 core and API tests** and **seven browser workflows**. The bundled parser evaluation contains **200 synthetic utterances** and **1,200 expected field comparisons**. Its recorded result matched all 1,200 fields, emitted zero incorrect high confidence fields within that corpus, and reproduced **1,000 of 1,000** frozen input evaluations identically. The production build also passed, and the dependency audit reported zero known vulnerabilities at the time of that verification.
+The latest recorded verification passed **39 core and API tests** and **eight browser workflows**. The bundled parser evaluation contains **200 synthetic utterances** and **1,200 expected field comparisons**. Its recorded result matched all 1,200 fields, emitted zero incorrect high confidence fields within that corpus, and reproduced **1,000 of 1,000** frozen input evaluations identically. The production build also passed, and the dependency audit reported zero known vulnerabilities at the time of that verification.
 
 Those results describe the supplied fixtures and tested workflows. The corpus is synthetic and expanded from templates; it is not a measurement of field speech accuracy or clinical effectiveness. The frozen evaluation clock is recorded in the report. Dependency advisories can change after a run. The [generated evaluation report](eval/report.json) records the measured output and its limitations.
 
