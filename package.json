@@ -16,6 +16,7 @@
     "eval": "tsx eval/run.ts",
     "check": "npm run typecheck && npm test && npm run eval && npm run build",
     "test:e2e": "playwright test",
+    "test:voice": "node tools/voice-smoke.cjs",
     "verify": "node tools/verify.mjs",
     "format": "prettier --write apps packages tests tools/*.ts eval/*.ts *.ts *.json README.md",
     "format:check": "prettier --check apps packages tests tools/*.ts eval/*.ts *.ts *.json README.md",
