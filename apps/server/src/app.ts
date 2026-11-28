@@ -12,6 +12,7 @@ import type { Context, Override, RecordPayload, RuleSet } from '../../../package
 import { master, ROOT, rules, rulesYaml } from './config';
 import { Store } from './store';
 import { labelPdf, registerCsv } from './artifacts';
+import { registerSpeech } from './speech';
 const correctionSchema = z.object({
   field: z.enum(['drug', 'strength', 'form', 'batch', 'expiry', 'quantity']),
   value: z.string().min(1).max(120),
@@ -74,6 +75,7 @@ export async function buildApp(store: Store, options: { static?: boolean; logger
     req.log.error(error);
     return reply.code(400).send({ error: e.message || 'Request failed' });
   });
+  registerSpeech(app);
   const prepare = (body: unknown) => {
     const input = inputSchema.parse(body);
     const context: Context = {
@@ -89,7 +91,7 @@ export async function buildApp(store: Store, options: { static?: boolean; logger
   };
   app.get('/api/health', () => ({
     mode: 'local',
-    speech: 'device-dependent',
+    speech: process.env.SPEECH_SERVICE_URL ? 'local-audio-service' : 'device-dependent',
     ruleSet: hash,
     version: rules.version,
     masterSize: master.length,
