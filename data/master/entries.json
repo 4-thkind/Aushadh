@@ -1,0 +1,663 @@
+[
+  {
+    "id": "amoxyclav",
+    "name": "Amoxyclav",
+    "aliases": [
+      "clavam",
+      "moxikind cv"
+    ],
+    "generic": "amoxicillin 500 mg + clavulanic acid 125 mg",
+    "strength": "625 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "paracetamol",
+    "name": "Paracetamol",
+    "aliases": [
+      "crocin",
+      "dolo"
+    ],
+    "generic": "paracetamol",
+    "strength": "500 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "OTC",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "metformin",
+    "name": "Metformin",
+    "aliases": [
+      "glycomet"
+    ],
+    "generic": "metformin",
+    "strength": "500 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "metronidazole"
+    ]
+  },
+  {
+    "id": "amlodipine",
+    "name": "Amlodipine",
+    "aliases": [
+      "amlo"
+    ],
+    "generic": "amlodipine",
+    "strength": "5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "amitriptyline"
+    ]
+  },
+  {
+    "id": "amitriptyline",
+    "name": "Amitriptyline",
+    "aliases": [
+      "amlo",
+      "tryptomer"
+    ],
+    "generic": "amitriptyline",
+    "strength": "25 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "amlodipine"
+    ]
+  },
+  {
+    "id": "pantoprazole",
+    "name": "Pantoprazole",
+    "aliases": [
+      "pan"
+    ],
+    "generic": "pantoprazole",
+    "strength": "40 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "cetirizine",
+    "name": "Cetirizine",
+    "aliases": [
+      "cetzine"
+    ],
+    "generic": "cetirizine",
+    "strength": "10 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "losartan",
+    "name": "Losartan",
+    "aliases": [
+      "losar"
+    ],
+    "generic": "losartan",
+    "strength": "50 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "valsartan"
+    ]
+  },
+  {
+    "id": "valsartan",
+    "name": "Valsartan",
+    "aliases": [],
+    "generic": "valsartan",
+    "strength": "80 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "losartan"
+    ]
+  },
+  {
+    "id": "metronidazole",
+    "name": "Metronidazole",
+    "aliases": [
+      "metrogyl"
+    ],
+    "generic": "metronidazole",
+    "strength": "400 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "metformin"
+    ]
+  },
+  {
+    "id": "azithromycin",
+    "name": "Azithromycin",
+    "aliases": [
+      "azithral"
+    ],
+    "generic": "azithromycin",
+    "strength": "500 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "cefixime",
+    "name": "Cefixime",
+    "aliases": [
+      "taxim o"
+    ],
+    "generic": "cefixime",
+    "strength": "200 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H1",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "levofloxacin",
+    "name": "Levofloxacin",
+    "aliases": [],
+    "generic": "levofloxacin",
+    "strength": "500 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H1",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "levetiracetam"
+    ]
+  },
+  {
+    "id": "ceftriaxone",
+    "name": "Ceftriaxone",
+    "aliases": [],
+    "generic": "ceftriaxone",
+    "strength": "1 g",
+    "form": "injection",
+    "packSize": null,
+    "schedule": "H1",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "clonazepam",
+    "name": "Clonazepam",
+    "aliases": [],
+    "generic": "clonazepam",
+    "strength": "0.5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H1",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "clobazam"
+    ]
+  },
+  {
+    "id": "alprazolam",
+    "name": "Alprazolam",
+    "aliases": [],
+    "generic": "alprazolam",
+    "strength": "0.5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H1",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "amoxicillin",
+    "name": "Amoxicillin",
+    "aliases": [],
+    "generic": "amoxicillin",
+    "strength": "500 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "ampicillin"
+    ]
+  },
+  {
+    "id": "ampicillin",
+    "name": "Ampicillin",
+    "aliases": [],
+    "generic": "ampicillin",
+    "strength": "250 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "amoxicillin"
+    ]
+  },
+  {
+    "id": "atorvastatin",
+    "name": "Atorvastatin",
+    "aliases": [],
+    "generic": "atorvastatin",
+    "strength": "10 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "rosuvastatin",
+    "name": "Rosuvastatin",
+    "aliases": [],
+    "generic": "rosuvastatin",
+    "strength": "10 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "telmisartan",
+    "name": "Telmisartan",
+    "aliases": [],
+    "generic": "telmisartan",
+    "strength": "40 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "enalapril",
+    "name": "Enalapril",
+    "aliases": [],
+    "generic": "enalapril",
+    "strength": "5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "atenolol",
+    "name": "Atenolol",
+    "aliases": [],
+    "generic": "atenolol",
+    "strength": "50 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "glimepiride",
+    "name": "Glimepiride",
+    "aliases": [],
+    "generic": "glimepiride",
+    "strength": "1 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "glipizide",
+    "name": "Glipizide",
+    "aliases": [],
+    "generic": "glipizide",
+    "strength": "5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "glibenclamide"
+    ]
+  },
+  {
+    "id": "glibenclamide",
+    "name": "Glibenclamide",
+    "aliases": [],
+    "generic": "glibenclamide",
+    "strength": "5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "glipizide"
+    ]
+  },
+  {
+    "id": "omeprazole",
+    "name": "Omeprazole",
+    "aliases": [],
+    "generic": "omeprazole",
+    "strength": "20 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "rabeprazole",
+    "name": "Rabeprazole",
+    "aliases": [],
+    "generic": "rabeprazole",
+    "strength": "20 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "levocetirizine",
+    "name": "Levocetirizine",
+    "aliases": [],
+    "generic": "levocetirizine",
+    "strength": "5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "montelukast",
+    "name": "Montelukast",
+    "aliases": [],
+    "generic": "montelukast",
+    "strength": "10 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "prednisolone",
+    "name": "Prednisolone",
+    "aliases": [],
+    "generic": "prednisolone",
+    "strength": "5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "prednisone"
+    ]
+  },
+  {
+    "id": "prednisone",
+    "name": "Prednisone",
+    "aliases": [],
+    "generic": "prednisone",
+    "strength": "5 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "prednisolone"
+    ]
+  },
+  {
+    "id": "hydroxyzine",
+    "name": "Hydroxyzine",
+    "aliases": [],
+    "generic": "hydroxyzine",
+    "strength": "25 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "hydralazine"
+    ]
+  },
+  {
+    "id": "hydralazine",
+    "name": "Hydralazine",
+    "aliases": [],
+    "generic": "hydralazine",
+    "strength": "25 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "hydroxyzine"
+    ]
+  },
+  {
+    "id": "levetiracetam",
+    "name": "Levetiracetam",
+    "aliases": [],
+    "generic": "levetiracetam",
+    "strength": "500 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "levofloxacin"
+    ]
+  },
+  {
+    "id": "clobazam",
+    "name": "Clobazam",
+    "aliases": [],
+    "generic": "clobazam",
+    "strength": "10 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": [
+      "clonazepam"
+    ]
+  },
+  {
+    "id": "ibuprofen",
+    "name": "Ibuprofen",
+    "aliases": [],
+    "generic": "ibuprofen",
+    "strength": "400 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "ondansetron",
+    "name": "Ondansetron",
+    "aliases": [],
+    "generic": "ondansetron",
+    "strength": "4 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "doxycycline",
+    "name": "Doxycycline",
+    "aliases": [],
+    "generic": "doxycycline",
+    "strength": "100 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "H",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  },
+  {
+    "id": "methylphenidate",
+    "name": "Methylphenidate",
+    "aliases": [],
+    "generic": "methylphenidate",
+    "strength": "10 mg",
+    "form": "tablet",
+    "packSize": null,
+    "schedule": "X",
+    "verified": false,
+    "sources": [
+      "README.md#the-boundary-of-the-claim"
+    ],
+    "lasaPartners": []
+  }
+]
