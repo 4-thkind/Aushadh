@@ -1,0 +1,5 @@
+faster-whisper==1.2.1
+# Faster Whisper 1.2.1 needs PyAV's pre-19 metadata decoding API.
+av==18.1.1
+fastapi==0.165.0
+uvicorn==0.55.0
