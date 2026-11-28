@@ -19,3 +19,6 @@ test-results/
 /work/
 /outputs/
 *.sha256
+.venv/
+__pycache__/
+*.pyc
