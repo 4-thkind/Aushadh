@@ -1,0 +1,47 @@
+services:
+  app:
+    build: .
+    ports:
+      - '127.0.0.1:${AUSHADH_PORT:-4310}:4310'
+    environment:
+      SPEECH_SERVICE_URL: http://speech:8000
+    volumes:
+      - records:/records
+    depends_on:
+      speech:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:4310/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+  speech:
+    build:
+      context: .
+      dockerfile: apps/speech/Dockerfile
+    environment:
+      WHISPER_MODEL: base.en
+    volumes:
+      - speech_models:/models
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 5m
+volumes:
+  records:
+  speech_models:
