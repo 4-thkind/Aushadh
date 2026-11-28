@@ -52,9 +52,9 @@ export function WorkspaceHeader({
             <span />
           </span>
           <span className="brand-wordmark">
-            aushadh
+            aushadh<span className="brand-period">.</span>
             <span>
-              औषध <i /> PHARMACY WORKSPACE
+              औषध <i /> THE RECORD, RECONSIDERED
             </span>
           </span>
         </a>
@@ -85,13 +85,16 @@ export function WorkspaceHeader({
       </div>
       <nav className="workspace-nav" aria-label="Workspace navigation">
         <div>
-          {workspacePages.map((item) => (
+          {workspacePages.map((item, index) => (
             <button
               key={item.id}
               aria-label={item.label}
               aria-current={page === item.id ? 'page' : undefined}
               onClick={() => onNavigate(item.id)}
             >
+              <small className="nav-order" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </small>
               <item.icon size={17} strokeWidth={1.7} />
               <span className="nav-title">{item.title}</span>
               <span className="nav-title-compact">

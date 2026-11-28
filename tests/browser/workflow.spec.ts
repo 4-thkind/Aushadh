@@ -1,4 +1,24 @@
 import { test, expect } from '@playwright/test';
+
+test('decorative motion respects the reduced motion preference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const sculpture = page.locator('.sculpture');
+  await expect(page.locator('.apothecary-scene')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.blister-pack')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.scene-spark')).toHaveCSS('animation-name', 'none');
+  const bounds = await page.locator('.apothecary-scene').boundingBox();
+  if (!bounds) throw new Error('Artwork is missing');
+  await page.mouse.move(bounds.x + bounds.width - 10, bounds.y + 20);
+  expect(await sculpture.evaluate((element) => element.style.getPropertyValue('--scene-x'))).toBe(
+    '',
+  );
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.mouse.move(bounds.x + 20, bounds.y + 20);
+  expect(
+    await sculpture.evaluate((element) => element.style.getPropertyValue('--scene-x')),
+  ).not.toBe('');
+});
 test('review, record, print, recall, verify, and retract a dispense', async ({ page, request }) => {
   const external: string[] = [];
   await page.route('**/*', (route) => {

@@ -1,3 +1,4 @@
+import { ApothecaryScene } from './components/ApothecaryScene';
 import { useDialogFocus } from './hooks/useDialogFocus';
 import { WorkspaceHeader, type WorkspacePage } from './components/WorkspaceHeader';
 import { ReviewChecks } from './components/ReviewChecks';
@@ -299,25 +300,42 @@ export function App() {
       />
       <div className="main-shell">
         <main id="workspace-content" tabIndex={-1}>
-          <div className="page-heading">
+          <div className={'page-heading ' + (page === 'bench' ? 'bench-intro' : '')}>
             <div>
-              <p className="eyebrow">YOUR PHARMACY WORKSPACE</p>
-              <h1>
-                {page === 'bench'
-                  ? 'The dispensing bench.'
-                  : page === 'register'
-                    ? 'Every dispense, accounted for.'
-                    : page === 'recall'
-                      ? 'Follow the batch.'
-                      : page === 'audit'
-                        ? 'A record you can verify.'
-                        : page === 'catalog'
-                          ? 'Know the source.'
-                          : 'Show the working.'}
+              <p className="eyebrow">
+                {
+                  {
+                    bench: 'THE DISPENSING BENCH',
+                    register: 'THE DISPENSE REGISTER',
+                    recall: 'BATCH TRACEABILITY',
+                    audit: 'THE AUDIT TRAIL',
+                    catalog: 'THE MEDICINE CATALOG',
+                    evidence: 'THE EVALUATION LAB',
+                  }[page]
+                }{' '}
+                / औषध
+              </p>
+              <h1 aria-label={page === 'bench' ? 'The dispensing bench.' : undefined}>
+                {page === 'bench' ? (
+                  <>
+                    <span>Every word.</span>
+                    <em>Accounted for.</em>
+                  </>
+                ) : page === 'register' ? (
+                  'Every dispense, accounted for.'
+                ) : page === 'recall' ? (
+                  'Follow the batch.'
+                ) : page === 'audit' ? (
+                  'A record you can verify.'
+                ) : page === 'catalog' ? (
+                  'Know the source.'
+                ) : (
+                  'Show the working.'
+                )}
               </h1>
               <p>
                 {page === 'bench'
-                  ? 'Dictate the pack details, review the checks, and record the dispense.'
+                  ? 'A quieter mind at a busy counter. Speak the details. We’ll keep the trace.'
                   : page === 'register'
                     ? 'A permanent record of what left the counter, and why.'
                     : page === 'recall'
@@ -342,6 +360,7 @@ export function App() {
                 COUNTER 01 <span className="tiny-separator" /> LOCAL EDITION
               </small>
             </div>
+            {page === 'bench' && <ApothecaryScene />}
           </div>
           {error && (
             <div className="notice error" role="alert">
@@ -983,6 +1002,11 @@ export function App() {
           {page === 'evidence' && (
             <EvidenceView evalReport={evalReport} ruleData={ruleData} saveJson={saveJson} />
           )}
+          <div className="signature-footer" aria-hidden="true">
+            <span>औषध</span>
+            <span>Every word leaves a trace.</span>
+            <b>as.</b>
+          </div>
           <footer className="page-footer">
             <span>
               AUSHADH <span className="footer-divider">/</span> The dispensing bench that refuses to
