@@ -1,0 +1,17 @@
+.git
+node_modules
+dist
+runtime
+work
+outputs
+test-results
+playwright-report
+.venv
+.env
+.env.*
+*.zip
+*.log
+*.md
+!README.md
+docs
+data/sources
