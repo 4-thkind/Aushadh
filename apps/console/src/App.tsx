@@ -1,3 +1,8 @@
+import {
+  NavigationDock,
+  workspacePages as nav,
+  type WorkspacePage,
+} from './components/NavigationDock';
 import { useLocalSpeech } from './hooks/useLocalSpeech';
 import { samples, initialContext } from './scenarios';
 import { EvidenceView } from './components/EvidenceView';
@@ -9,18 +14,12 @@ import {
   ArrowDownToLine,
   ArrowRight,
   AudioLines,
-  BookOpen,
   Check,
   CheckCheck,
-  ChevronDown,
-  ChevronRight,
-  ClipboardList,
   FileText,
   Fingerprint,
-  FlaskConical,
   Headphones,
   History,
-  LayoutGrid,
   Mic,
   PackageSearch,
   Plus,
@@ -44,15 +43,7 @@ import type {
   Verdict,
 } from '../../../packages/core/types';
 import { api, download } from './api';
-const nav = [
-  { id: 'bench', label: 'Dispensing bench', icon: LayoutGrid },
-  { id: 'register', label: 'Dispense register', icon: BookOpen },
-  { id: 'recall', label: 'Batch recall', icon: PackageSearch },
-  { id: 'audit', label: 'Audit trail', icon: Fingerprint },
-  { id: 'catalog', label: 'Medicine catalog', icon: ClipboardList },
-  { id: 'evidence', label: 'Evaluation lab', icon: FlaskConical },
-];
-type Page = (typeof nav)[number]['id'];
+type Page = WorkspacePage;
 function saveJson(value: unknown, name: string) {
   const u = URL.createObjectURL(
     new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }),
@@ -284,96 +275,73 @@ export function App() {
   const labelQuantity = candidate?.fields.quantity?.value;
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <a
-          className="brand"
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            setPage('bench');
-          }}
-        >
-          <span className="brand-symbol">
-            <i />
-            <i />
-          </span>
-          <span>
-            Aushadh<small>औषध · THE COUNTER, CONSIDERED</small>
-          </span>
-        </a>
-        <div className="workspace">
-          <div className="workspace-avatar">01</div>
-          <div>
-            Local pharmacy<small>Counter workspace</small>
-          </div>
-          <ChevronDown size={14} />
-        </div>
-        <p className="nav-label">WORKSPACE</p>
-        <nav>
-          {nav.map((n) => (
-            <button
-              key={n.id}
-              className={page === n.id ? 'active' : ''}
-              onClick={() => {
-                setPage(n.id);
-                setError('');
-              }}
-            >
-              <n.icon size={18} />
-              {n.label}
-              {page === n.id && <span className="nav-dot" />}
-            </button>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="local-note">
-            <ShieldCheck size={21} />
-            <strong>Yours, by design.</strong>
-            <p>
-              Records stay on this computer.
-              <br />
-              No account. No cloud database.
-            </p>
-            <span>
-              <i className="status-dot" /> Local-first workspace
-            </span>
-          </div>
-          <button className="operator" onClick={() => setRxOpen(true)}>
-            <span className="operator-avatar">
-              {context.operator ? context.operator.slice(0, 2).toUpperCase() : 'OP'}
-            </span>
-            <span>
-              {context.operator || 'Set operator identity'}
-              <small>Pharmacist at the counter</small>
-            </span>
-            <Settings2 size={17} />
-          </button>
-        </div>
-      </aside>
+      <a className="skip-link" href="#workspace-content">
+        Skip to workspace
+      </a>
       <div className="main-shell">
         <header className="topbar">
-          <span>
-            WORKSPACE <ChevronRight size={12} />{' '}
-            <strong>{nav.find((n) => n.id === page)?.label.toUpperCase()}</strong>
-          </span>
-          <div>
+          <a
+            className="brand"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              setPage('bench');
+              window.scrollTo({ top: 0 });
+            }}
+            aria-label="Aushadh home"
+          >
+            <span className="brand-symbol" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            <span>
+              Aushadh<small>औषध · THE COUNTER, CONSIDERED</small>
+            </span>
+          </a>
+          <div className="workspace-context">
+            <span className="workspace-label">
+              COUNTER 01 <span aria-hidden="true">/</span>{' '}
+              {nav.find((n) => n.id === page)?.shortLabel.toUpperCase()}
+            </span>
             <span className={'connection ' + (!health ? 'disconnected' : '')}>
               <i className="status-dot" />
               {health ? 'Local service connected' : 'Connecting to local service'}
             </span>
+          </div>
+          <div className="topbar-actions">
             <button
               className="subtle-button"
+              aria-label="Day close"
               onClick={() =>
                 run(async () => {
                   setDayClose(await api('/day-close'));
                 })
               }
             >
-              <History size={16} /> Day close
+              <History size={16} />
+              <span>Day close</span>
+            </button>
+            <button
+              className="operator"
+              onClick={() => setRxOpen(true)}
+              aria-label={
+                context.operator
+                  ? `Operator details for ${context.operator}`
+                  : 'Set operator identity'
+              }
+            >
+              <span className="operator-avatar">
+                {context.operator ? context.operator.slice(0, 2).toUpperCase() : 'OP'}
+              </span>
+              <span className="operator-name">
+                {context.operator || 'Set operator'}
+                <small>PHARMACIST</small>
+              </span>
+              <Settings2 size={15} />
             </button>
           </div>
         </header>
-        <main>
+        <main id="workspace-content" tabIndex={-1}>
           <div className="page-heading">
             <div>
               <p className="eyebrow">A LITTLE MORE CERTAINTY. EVERY DISPENSE.</p>
@@ -1118,6 +1086,15 @@ export function App() {
           </footer>
         </main>
       </div>
+      <NavigationDock
+        page={page}
+        onNavigate={(next) => {
+          setPage(next);
+          setError('');
+          window.scrollTo({ top: 0 });
+          document.getElementById('workspace-content')?.focus({ preventScroll: true });
+        }}
+      />
       {rxOpen && (
         <PrescriptionDialog
           context={context}
