@@ -179,13 +179,17 @@ export function App() {
   }
   async function analyze(input = text) {
     await run(async () => {
-      const normalized = input.toLowerCase().trim();
+      const commandInput = input
+        .trim()
+        .replace(/[.!?।]+$/u, '')
+        .trim();
+      const normalized = commandInput.toLowerCase();
       if (normalized === 'day close') {
         setDayClose(await api('/day-close'));
         return;
       }
       if (normalized.startsWith('recall ')) {
-        const batch = input.slice(7).trim();
+        const batch = commandInput.slice(7).trim();
         setRecall(batch);
         setRecallRows(await api('/recall/' + encodeURIComponent(batch)));
         setPage('recall');
@@ -387,10 +391,15 @@ export function App() {
                     <div className="panel-meta">
                       <span>
                         <i className={'record-dot ' + (listening ? 'pulsing' : '')} />
-                        {listening ? 'LISTENING ON DEVICE' : 'DICTATION WORKSPACE'}
+                        {listening
+                          ? 'LISTENING ON DEVICE'
+                          : speech.processing
+                            ? 'TRANSCRIBING LOCALLY'
+                            : 'DICTATION WORKSPACE'}
                       </span>
                       <select
                         aria-label="Speech language"
+                        disabled={listening || speech.processing}
                         value={speechLang}
                         onChange={(e) => setSpeechLang(e.target.value)}
                       >
@@ -420,10 +429,14 @@ export function App() {
                       <button
                         className={'mic-button ' + (listening ? 'listening' : '')}
                         onClick={speech.start}
-                        disabled={busy}
+                        disabled={busy || speech.processing}
                       >
                         {listening ? <Square size={17} /> : <Mic size={18} />}{' '}
-                        {listening ? 'Stop listening' : 'Start dictation'}
+                        {listening
+                          ? 'Stop listening'
+                          : speech.processing
+                            ? 'Transcribing audio…'
+                            : 'Start dictation'}
                       </button>
                       <button
                         className="parse-button"
@@ -446,7 +459,11 @@ export function App() {
                         </button>
                       )}
                       <Headphones size={13} />
-                      <span>Flow-ready input · On-device mic where supported</span>
+                      <span>
+                        {speech.localService
+                          ? 'Local microphone · Speak, then stop · Up to 30 seconds'
+                          : 'Flow-ready input · On-device mic where supported'}
+                      </span>
                       <kbd>VOICE</kbd>
                     </div>
                   </div>
