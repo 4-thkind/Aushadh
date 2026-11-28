@@ -1,0 +1,21 @@
+node_modules/
+dist/
+runtime/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+
+# Keep planning notes and internal documentation on this computer.
+*.md
+!/README.md
+/docs/
+/data/sources/
+
+# Local exports, scratch work and generated artifacts.
+/work/
+/outputs/
+*.sha256
